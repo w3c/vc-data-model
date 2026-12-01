@@ -1640,6 +1640,27 @@ A valid credentialSchema [=type=]. For example,<br>
               </td>
             </tr>
 
+            <tr>
+                <td>
+<a href="#renderMethod">renderMethod</a>&nbsp;object
+                </td>
+                <td>
+A valid render method [=type=]. For example,<br>
+`"type": "RenderMethod"`
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+<a href="#confidenceMethod">confidenceMethod</a>&nbsp;object
+                </td>
+                <td>
+A valid render method [=type=]. For example,<br>
+`"type": "ConfidenceMethod"`
+                </td>
+            </tr>
+
+
           </tbody>
         </table>
 
@@ -4076,17 +4097,15 @@ on top of this specification.
         </p>
       </section>
 
-      <section class="normative">
-        <h3>Reserved Extension Points</h3>
+      <section>
+        <h3>Externally Defined Properties</h3>
 
         <p>
-This specification reserves a number of [=properties=] to serve as possible
-extension points. None of these properties are defined by this specification.
-Each is defined by a separate specification, referenced in the table below,
-and implementers are advised to read these specifications for the meanings and
-requirements of these properties. Implementers are cautioned that use of these
-properties is considered experimental until each defining specification is
-finalized.
+This specification refers to a number of [=properties=] that, though defined in
+separate specifications, are nevertheless integral part of the Verifiable
+Credentials Data Model. They are referenced in the table below.
+Implementers are required to read these specifications
+for the meanings and requirements of these properties.
         </p>
 
         <p>
@@ -4097,38 +4116,56 @@ see Section [[[#types]]].
         </p>
 
         <table class="simple">
-          <thead>
-            <tr>
-              <th>Reserved&nbsp;Property</th>
-              <th>Defining Specification</th>
-            </tr>
-          </thead>
+            <thead>
+                <tr>
+                    <th>External&nbsp;Property</th>
+                    <th>Defining Specification</th>
+                </tr>
+            </thead>
 
-          <tbody>
-            <tr>
-              <td>`confidenceMethod`</td>
-              <td>
-Defined by the [[[?VC-CONFIDENCE-METHOD]]] specification. The associated
-vocabulary URL is `https://www.w3.org/2018/credentials#confidenceMethod`.
-              </td>
-            </tr>
-            <tr>
-              <td>`renderMethod`</td>
-              <td>
-Defined by the [[[?VC-RENDER-METHOD]]] specification. The associated
-vocabulary URL is `https://www.w3.org/2018/credentials#renderMethod`.
-              </td>
-            </tr>
-          </tbody>
+            <tbody>
+                <tr>
+                    <td id="confidenceMethod">`confidenceMethod`</td>
+                    <td>
+                        Defined by the [[[?VC-CONFIDENCE-METHOD]]] specification. The associated
+                        vocabulary URL is `https://www.w3.org/2018/credentials#confidenceMethod`.
+                    </td>
+                </tr>
+                <tr>
+                    <td id="renderMethod">`renderMethod`</td>
+                    <td>
+                        Defined by the [[[?VC-RENDER-METHOD]]] specification. The associated
+                        vocabulary URL is `https://www.w3.org/2018/credentials#renderMethod`.
+                    </td>
+                </tr>
+            </tbody>
         </table>
 
+      </section>
+
+      <section class="normative">
+        <h3>Reserved Extension Points</h3>
 
         <p>
-An unofficial list of specifications that are associated with the extension
-points defined in this specification, as well as the reserved extension points
-defined in this section, can be found in the [[[?VC-EXTENSIONS]]]. Items in the
-directory that refer to reserved extension points SHOULD be treated as
-experimental.
+This specification may reserve a number of [=properties=] to serve as possible
+extension points. None of these properties are defined by this specification.
+If such reserved properties are defined, implementers are advised to read these specifications
+for the meanings and requirements of these properties.
+Implementers are cautioned that use of these properties is considered experimental until
+each defining specification is finalized.
+        </p>
+
+        <p>
+In order to avoid collisions regarding how the following properties are used,
+implementations MUST specify a `type` property in the value associated with the
+reserved property. For more information related to adding `type` information,
+see Section [[[#types]]].
+        </p>
+
+        <p>
+An unofficial list of specifications that are associated with possible extension points
+can be found in the [[[?VC-EXTENSIONS]]]. Items in the directory that refer to reserved
+extension points SHOULD be treated as experimental.
         </p>
 
       </section>
