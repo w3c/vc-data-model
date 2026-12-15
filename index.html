@@ -5449,6 +5449,37 @@ together with the responses to it, in the [[[VC-DATA-MODEL-THREAT-MODEL]]].
 
         </section>
 
+        <section class="informative">
+          <h4>Linking Versus Embedding</h4>
+
+          <p>
+  An [=issuer=] can either link to an external resource associated with a
+  [=verifiable credential=], such as an image or a rendering template, or embed
+  it in the [=credential=], for example as a `data:` URL [[?RFC2397]]. Linking
+  keeps the [=credential=] small and lets many [=credentials=] share one
+  resource, but each fetch of the resource can reveal to the server hosting it
+  that the [=credential=] is being used. Embedding avoids that request and makes
+  the resource available offline, at the cost of a larger [=credential=].
+          </p>
+
+          <p>
+  Whether fetching a resource identifies a particular [=subject=] or
+  [=credential=] determines which approach protects privacy. A resource that
+  many [=credentials=] share at the same location provides group privacy: a
+  fetch reveals only that one of those [=credentials=] is in use, and the
+  resource can be fetched ahead of time and cached. [=Issuers=] are advised to
+  prefer linking to such resources, with integrity protection as described in
+  [[[#integrity-of-related-resources]]]. A resource that is unique to a person
+  or to a [=credential=] does not provide group privacy, and [=issuers=] are
+  advised to embed it, bearing in mind the size limits of constrained devices
+  and transports. Compression reduces the size of embedded content but does
+  not reduce tracking. These threats and the responses to them are analyzed in
+  <a href="./threat-model/index.html#device-tracking-and-fingerprinting">Device
+  Tracking and Fingerprinting</a> in the Verifiable Credentials Data Model
+  Threat Model.
+          </p>
+        </section>
+
         <section class="threat"
           data-threat="signature-based-correlation">
         </section>
