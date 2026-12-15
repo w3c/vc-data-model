@@ -46,3 +46,31 @@ response:
       tracking technologies with [=verifiable credentials=]. In some cases,
       tracking technologies are disabled on devices that transmit
       [=verifiable credentials=] on behalf of a [=E2|holder=].
+  - id: R3
+    name: Link Only to Resources That Provide Group Privacy
+    type: Reduce
+    description: >-
+      An [=E1|issuer=] that links to an external resource, such as an image or
+      a rendering template, uses a location and content shared by many
+      [=credentials=], so that fetching the resource reveals only that one of
+      those credentials is in use, not which person or credential it is. Such a
+      resource can be fetched once and cached, or obtained ahead of time from a
+      trusted directory, so that later uses of the credential make no request
+      to the server hosting it. The integrity-protection mechanism for related
+      resources lets a cached copy be checked against the digest bound into the
+      credential. Linking to shared resources keeps credentials small, so it is
+      preferred where group privacy is available.
+  - id: R4
+    name: Embed Resources That Would Identify a Person or Credential
+    type: Reduce
+    description: >-
+      When an external resource is unique to a person or to a [=credential=],
+      or is not shared widely enough to provide group privacy, the
+      [=E1|issuer=] embeds it in the credential, for example as a `data:` URL
+      [[?RFC2397]], rather than linking to it. Embedding removes the request
+      that would otherwise signal activity, and makes the resource available
+      offline, at the cost of a larger credential; size can matter on
+      constrained devices and in size-limited transports such as QR codes.
+      Compressing embedded content reduces its size but does not reduce
+      tracking, so compression is not a substitute for group privacy or
+      embedding.
