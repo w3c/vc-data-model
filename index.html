@@ -1528,7 +1528,11 @@ information can be used during [=validation=] processes, as described in Appendi
 The value of the `type` [=property=] MUST be one or more
 <a data-cite="JSON-LD11#dfn-term">terms</a> and
 <a data-cite="URL#absolute-url-string">absolute URL strings</a>. If more than
-one value is provided, the order does not matter.
+one value is provided, the order does not matter. Each value SHOULD be a term
+defined by a JSON-LD context in the `@context` [=property=], rather than an
+absolute URL string. A type expressed as an absolute URL string does not need to
+be defined by any context in the document, so [=verifiers=] have to learn about
+it through an out-of-band mechanism, which harms interoperability.
           </dd>
         </dl>
 
@@ -1719,8 +1723,8 @@ Title of the degree in the `name` property.
 This enables implementers to rely on values associated with the `type` property
 for [=verification=]. Object types and their associated values are
 expected to be documented in at least a human-readable specification that can
-be found at the [=URL=] for the type. For example, the human-readable
-definition for the `BitstringStatusList` type can be found at
+be found at the [=URL=] to which the JSON-LD context maps the type. For example,
+the human-readable definition for the `BitstringStatusList` type can be found at
 <a href="https://www.w3.org/ns/credentials/status/#BitstringStatusList">
 https://www.w3.org/ns/credentials/status/#BitstringStatusList</a>. It is also
 suggested that a
@@ -6467,6 +6471,10 @@ Considerations appendices.
         </li>
         <li>
 Clarify the requirements for [=language value objects=] and language tags.
+        </li>
+        <li>
+Recommend terms defined by a JSON-LD context, rather than absolute URL strings,
+as values of the `type` [=property=].
         </li>
         <li>
 Clarify that SD-JWT-VC is not compatible with W3C [=verifiable credentials=].
